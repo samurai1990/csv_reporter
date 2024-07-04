@@ -37,7 +37,6 @@ class KibanaClient:
                 self.kibana_host)
             job_params = """(browserTimezone:Africa/Abidjan,columns:!(),objectType:search,searchSource:(fields:!((field:'*',include_unmapped:true)),filter:!((meta:(field:timestamp,index:{},params:()),query:(range:(timestamp:(format:strict_date_optional_time,gte:'{}',lte:'{}'))))),index:{},parent:(filter:!(),index:{},query:(language:kuery,query:'{}')),sort:!((timestamp:(order:desc))),trackTotalHits:!t),title:'9797',version:'8.3.14')""".format(self.id, self.time, es_time_format, self.id, self.id, self.query)
             payload = json.dumps({"jobParams": job_params})
-            print(payload)
             response = requests.post(
                 reqUrl, data=payload, headers=self.headers, verify=False, auth=HTTPBasicAuth(self.username, self.password))
             response_json = response.json()
