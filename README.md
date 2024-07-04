@@ -2,11 +2,11 @@
 
 
 ## Installation
-pip install -r requirements.txt
+
 
 
 ```bash
-pip install csvreport 
+pip install -r requirements.txt
 ```
 ## Usage
 plese set environment variables  in .env file
